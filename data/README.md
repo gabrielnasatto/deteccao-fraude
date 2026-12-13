@@ -18,3 +18,11 @@ Para rodar o projeto, coloque os 6 arquivos abaixo em `data/raw/`.
 - `score_1` … `score_10` são features anonimizadas, com valores nulos em parte das linhas (na ABT, 13.303 das 150.000 transações têm ao menos um score nulo).
 - 194 transações têm `pais` nulo.
 - Ligações com as dimensões: `transacoes.pais` → `dim_paises.sigla_pais`, `transacoes.categoria_produto` → `dim_categorias.id_categoria`.
+
+## Dados processados
+
+Gerados por `uv run python -m deteccao_fraude.dados` (ou pelo notebook 01). Também ficam fora do repositório.
+
+| arquivo | grão | linhas | conteúdo |
+|---|---|---|---|
+| `processed/base_analitica.parquet` | 1 por transação | 150.000 | transações sem as de teste, com os 10 scores, documentos padronizados (`doc_1_entregue`, `doc_2_status`, `doc_3_entregue`), variáveis de tempo e valor, país agrupado, departamento, região e indicadores de score ausente |
