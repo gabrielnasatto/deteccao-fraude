@@ -50,6 +50,20 @@ O volume estimado é de cerca de 360 revisões por dia. Caso exceda a capacidade
 
 **3. Correções na origem dos dados:** padronização do formato dos documentos, preenchimento das 194 transações sem país e revisão da classificação de risco das categorias.
 
+## Complementos da etapa Python
+
+A análise em pandas ([notebook 02](../notebooks/02_analise_exploratoria.ipynb)) confirma os números acima e acrescenta:
+
+- **Segmento de baixo risco:** documento 1 entregue e documento 2 não solicitado cobrem 66% das compras, com 1,6% de fraude. Essas compras podem seguir sem revisão, o que libera o time para os casos de risco.
+- **Documento 3:** 7,6% de fraude quando não é entregue, contra 2,9% quando é entregue. Ele deve entrar no retreino.
+- **Scores anonimizados:** os scores 6, 9, 10 e 4 separam fraude (AUC orientada de 0,62 a 0,68) com relação invertida, ou seja, score menor indica mais risco. O score 8 não tem sinal.
+- **Scores ausentes:** quando os scores 4/10 faltam, a taxa de fraude é de 7,9%. A ausência deve virar variável do modelo, e não ser apagada na imputação.
+- **Limiar do score atual:** nenhum corte passa de 32% de precisão, o que reforça a recomendação de retreino.
+
+![Fraude por documentos](figures/05_fraude_por_documentos.png)
+
+![Valor x documentação](figures/06_valor_x_documentacao.png)
+
 ## Limitações
 
 O período é curto (6 semanas). As taxas por segmento são descritivas, então o efeito isolado de cada sinal deve ser confirmado na modelagem.

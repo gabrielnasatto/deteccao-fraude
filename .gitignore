@@ -12,6 +12,9 @@ data/processed/*
 __pycache__/
 .venv/
 .ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
 
 # sistema
 .DS_Store
